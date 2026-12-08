@@ -14,6 +14,8 @@ Then open <http://localhost:8000>.
 
 ## Publishing
 
-The production site is served from Cloudflare Pages. Changes merged to `main` are published automatically. Pull requests receive a Pages preview URL for review before production.
+The current production site is served from Cloudflare Pages. The repository checks HTML on pushes and pull requests, and monitors the production URL every 15 minutes.
+
+To enable automatic Pages deployments and pull-request previews, connect this repository to a Git-integrated Pages project. The existing `boda` project uses Direct Upload and cannot be converted; see [deployment setup](docs/deployment.md) for the safe migration and rollback sequence.
 
 The root document is `index.html`; there is no build step or runtime dependency.
