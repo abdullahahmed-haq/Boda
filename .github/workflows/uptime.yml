@@ -1,0 +1,25 @@
+name: Production uptime
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check production site with retries
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            page="$(curl --fail --silent --show-error --max-time 20 https://boda.abdo-ahmed.online/ 2>/dev/null)" && \
+              grep -Fq '<title>Boda |' <<< "$page" && exit 0
+            echo "Production check attempt ${attempt}/3 failed."
+            sleep 10
+          done
+          echo "Production site failed all three availability checks." >&2
+          exit 1
